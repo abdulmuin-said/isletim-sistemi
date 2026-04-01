@@ -1,38 +1,41 @@
 # MuinOS
 
-MuinOS is a simplified educational desktop operating system build for x86-64
-virtual machine demos.
+MuinOS, x86-64 mimarisi icin hazirlanmis, egitim amacli ve grafik arayuzlu bir
+isletim sistemi projesidir. Sistem sanal makine ortaminda calistirilmak uzere
+duzenlenmis ve kullaniciya gorunen kisimlar MuinOS adi ile ozellestirilmistir.
 
-Main visible customizations in this repository:
+## Temel Ozellikler
 
-- system name updated to `MuinOS`
-- login, boot, and desktop text simplified
-- default live credentials set to `local / muinos`
-- custom login logo and wallpaper added
-- panel menu and desktop shortcuts reduced for coursework demos
+- sistem adi `MuinOS` olarak duzenlenmistir
+- giris, boot ve masaustu metinleri sade hale getirilmistir
+- varsayilan canli oturum bilgileri `local / muinos` olarak ayarlanmistir
+- ozel duvar kagidi ve giris gorseli eklenmistir
+- panel menusu ve masaustu kisayollari ders/proje kullanimina gore sadeleştirilmistir
 
-## Quick Use
+## Hizli Kullanim
 
-- Default user: `local`
-- Default password: `muinos`
-- Desktop shortcuts include `Terminal`, `Dosyalar`, and project notes
-- The panel menu includes terminal, files, and system info tools
+- kullanici adi: `local`
+- parola: `muinos`
+- masaustunde `Terminal`, `Dosyalar` ve proje notlari bulunur
+- panel menusunde temel sistem araclari yer alir
 
-## Build
+## Derleme
 
-This project can be built in Linux/WSL or with the Docker-based toolchain.
-The generated ISO file is `image.iso`.
+Proje Linux, WSL veya Docker tabanli arac zinciri ile derlenebilir.
+Olusan ISO dosyasi genellikle `image.iso` olarak uretilir.
 
-## Layout
+## Proje Yapisi
 
-- `boot/` bootloader
-- `kernel/` kernel
-- `apps/` user applications
-- `lib/` user-space libraries
-- `base/` live system file tree
-- `util/` build and packaging helpers
+- `boot/`: onyleyici
+- `kernel/`: cekirdek
+- `apps/`: kullanici uygulamalari
+- `lib/`: kullanici alani kutuphaneleri
+- `base/`: canli sistem dosya agaci
+- `util/`: derleme ve paketleme araclari
 
-## Note
+## Rapor
 
-License and source files remain in the repository, while the visible runtime
-experience is customized for MuinOS.
+Proje raporu repo icinde asagidaki dosyalarda yer almaktadir:
+
+- `MuinOS_Proje_Raporu.pdf`
+- `MuinOS_Proje_Raporu.html`
