@@ -1,0 +1,7 @@
+:_
+exec terminal,utilities-terminal,Terminal
+exec file-browser,folder,Dosyalar
+exec sysinfo,system-monitor,Sistem Bilgisi
+exec terminal bim ~/README.md,file,Kullanim Notlari
+-
+log-out,exit,Oturumu Kapat

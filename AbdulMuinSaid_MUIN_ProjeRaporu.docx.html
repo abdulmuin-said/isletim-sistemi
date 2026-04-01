@@ -1,0 +1,404 @@
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>MUIN Proje Raporu</title>
+  <style type="text/css">
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #111111;
+      background: #f4f1ea;
+      font-family: "Times New Roman", serif;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 12mm auto;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+      padding: 22mm 20mm;
+      position: relative;
+    }
+    .page-break { page-break-before: always; }
+    .cover-page {
+      padding-top: 18mm;
+      padding-bottom: 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5pt solid #1d1d1d;
+      box-shadow: inset 0 0 0 10pt #f7f7f7;
+    }
+    .cover-top {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo-frame {
+      width: 58mm;
+      margin: 0 0 12mm 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo {
+      width: 58mm;
+      max-width: 58mm;
+      margin: 0;
+      display: block;
+    }
+    .university {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.8pt;
+      margin-bottom: 6pt;
+      text-transform: uppercase;
+    }
+    .department { font-size: 12.5pt; margin-bottom: 2pt; }
+    .course { font-size: 12pt; margin-bottom: 18mm; }
+    .title-box {
+      border-top: 2.5pt solid #7a1216;
+      border-bottom: 2.5pt solid #7a1216;
+      padding: 12mm 8mm;
+      margin: 0 8mm;
+      text-align: center;
+      background: linear-gradient(180deg, #fbfbfb 0%, #f3f3f3 100%);
+    }
+    .title-main {
+      font-size: 22pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6pt;
+      margin-bottom: 8pt;
+    }
+    .title-sub {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #7a1216;
+      letter-spacing: 0.5pt;
+    }
+    .cover-info {
+      width: 78%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+    .cover-info td {
+      border: 1pt solid #2f2f2f;
+      padding: 8pt 10pt;
+    }
+    .cover-info td:first-child {
+      width: 38%;
+      font-weight: 700;
+      background: #f0f0f0;
+    }
+    .cover-footer {
+      text-align: center;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.5pt;
+    }
+    .meta-band {
+      border-left: 5pt solid #7a1216;
+      background: #f7f7f7;
+      padding: 10pt 12pt;
+      margin-bottom: 18pt;
+    }
+    .meta-band p { margin: 0 0 4pt 0; text-align: left; }
+    h1, h2, h3 {
+      margin: 0 0 10pt 0;
+      font-family: "Times New Roman", serif;
+      color: #111111;
+    }
+    h1 { font-size: 18pt; text-align: center; }
+    h2 {
+      font-size: 14pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid #7a1216;
+      margin-top: 20pt;
+    }
+    h3 { font-size: 12.5pt; margin-top: 14pt; }
+    p { margin: 0 0 8pt 0; text-align: justify; }
+    ul { margin: 0 0 10pt 18pt; padding: 0; }
+    li { margin-bottom: 5pt; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt 0;
+    }
+    th, td {
+      border: 1pt solid #2f2f2f;
+      padding: 7pt 8pt;
+      vertical-align: top;
+    }
+    th { background: #efefef; text-align: left; }
+    pre {
+      border: 1pt solid #2f2f2f;
+      background: #fafafa;
+      padding: 10pt 12pt;
+      white-space: pre-wrap;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5pt;
+      margin: 8pt 0 12pt 0;
+    }
+    .toc {
+      border: 1pt solid #2f2f2f;
+      padding: 12pt 14pt;
+      background: #fbfbfb;
+      margin-bottom: 18pt;
+    }
+    .toc h2 { margin-top: 0; }
+    .toc table td { border-left: 0; border-right: 0; }
+    .toc table tr:first-child td { border-top: 0; }
+    .toc table tr:last-child td { border-bottom: 0; }
+    .note {
+      border-left: 4pt solid #7a1216;
+      background: #f9f5f5;
+      padding: 10pt 12pt;
+      margin: 10pt 0 14pt 0;
+    }
+    .compact-page h1 {
+      font-size: 16pt;
+      margin-bottom: 8pt;
+    }
+    .compact-page .meta-band {
+      padding: 8pt 10pt;
+      margin-bottom: 12pt;
+    }
+    .compact-page .meta-band p {
+      margin-bottom: 2pt;
+    }
+    .compact-page p {
+      margin-bottom: 6pt;
+      line-height: 1.42;
+    }
+    .compact-page .toc {
+      padding: 10pt 12pt;
+      margin-bottom: 10pt;
+    }
+    .compact-page .toc h2 {
+      margin-bottom: 6pt;
+    }
+    .compact-page .toc table {
+      margin: 6pt 0 8pt 0;
+    }
+    .compact-page .toc td {
+      padding: 5pt 6pt;
+    }
+    .small { font-size: 10.5pt; }
+    .source-line { font-size: 10.5pt; color: #333333; margin-top: 8pt; }
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        width: 210mm;
+        min-height: auto;
+        margin: 0;
+        padding: 22mm 20mm;
+        box-shadow: none;
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .page-break {
+        page-break-before: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page cover-page">
+    <div class="cover-top">
+      <div class="logo-frame">
+        <img class="logo" alt="Kastamonu Universitesi Logosu" src="logo.jpg">
+      </div>
+      <div class="university">Kastamonu &Uuml;niversitesi</div>
+      <div class="department">Bilgisayar M&uuml;hendisli&#287;i B&ouml;l&uuml;m&uuml;</div>
+      <div class="course">Nesneye Y&ouml;nelik Programlama Dersi</div>
+    </div>
+    <div class="title-box">
+      <div class="title-main">MUIN T&uuml;rk&ccedil;e Programlama Dili ve IDE Tasar&#305;m&#305;</div>
+      <div class="title-sub">Proje Raporu</div>
+    </div>
+    <table class="cover-info">
+      <tr><td>Haz&#305;rlayan</td><td>Abdul Muin Said</td></tr>
+      <tr><td>S&#305;n&#305;f</td><td>2. S&#305;n&#305;f</td></tr>
+      <tr><td>Program</td><td>Bilgisayar M&uuml;hendisli&#287;i</td></tr>
+      <tr><td>Konu</td><td>T&uuml;rk&ccedil;e programlama dili ve geli&#351;tirme ortam&#305; tasar&#305;m&#305;</td></tr>
+    </table>
+    <div class="cover-footer">Kastamonu - 2026</div>
+  </div>
+
+  <div class="page page-break compact-page">
+    <h1>Proje &Ouml;zeti</h1>
+    <div class="meta-band">
+      <p><strong>Proje Ad&#305;:</strong> MUIN T&uuml;rk&ccedil;e Programlama Dili ve IDE</p>
+      <p><strong>Rapor T&uuml;r&uuml;:</strong> Ders Proje Raporu</p>
+      <p><strong>Haz&#305;rlanma Tarihi:</strong> 01.04.2026</p>
+    </div>
+    <p>Bu projede, T&uuml;rk&ccedil;e anahtar kelimeler kullanan e&#287;itsel ama&ccedil;l&#305; bir programlama dili olan <strong>MUIN</strong> ile bu dili kullanmak i&ccedil;in geli&#351;tirilen masa&uuml;st&uuml; bir <strong>IDE</strong> tasarlanm&#305;&#351; ve uygulanm&#305;&#351;t&#305;r. Proje ile temel hedef, programlamaya yeni ba&#351;layan kullan&#305;c&#305;lar&#305;n yabanc&#305; dilde anahtar kelime ezberleme zorunlulu&#287;unu azaltmak ve temel programlama mant&#305;&#287;&#305;n&#305; daha eri&#351;ilebilir hale getirmektir.</p>
+    <p>Geli&#351;tirilen sistemde kullan&#305;c&#305;, <code>.muin</code> uzant&#305;l&#305; dosyalar olu&#351;turabilmekte, bu dosyalar i&ccedil;inde T&uuml;rk&ccedil;e s&ouml;zdizimi ile kod yazabilmekte ve ayn&#305; aray&uuml;z &uuml;zerinden kodu &ccedil;al&#305;&#351;t&#305;rabilmektedir. Arka planda MUIN kodu C++ kaynak koduna d&ouml;n&uuml;&#351;t&uuml;r&uuml;lmekte, daha sonra <code>g++</code> derleyicisi ile derlenmekte ve elde edilen &ccedil;&#305;kt&#305; IDE i&ccedil;indeki &ccedil;&#305;kt&#305; panelinde g&ouml;sterilmektedir.</p>
+    <p>Uygulama C#, .NET 10 ve WPF teknolojileri ile geli&#351;tirilmi&#351;, mimari yap&#305;da MVVM ve katmanl&#305; proje organizasyonu tercih edilmi&#351;tir. Bu y&ouml;n&uuml;yle proje, hem bir programlama dili tasar&#305;m&#305; denemesi hem de nesneye y&ouml;nelik programlama ilkeleriyle olu&#351;turulmu&#351; bir masa&uuml;st&uuml; yaz&#305;l&#305;m &ouml;rne&#287;i niteli&#287;i ta&#351;&#305;maktad&#305;r.</p>
+    <div class="toc">
+      <h2>&#304;&ccedil;indekiler</h2>
+      <table>
+        <tr><td>1. Kapak ve Giri&#351;</td><td style="text-align:right;">3</td></tr>
+        <tr><td>2. S&ouml;zdizimi ve Dil Bilgisi</td><td style="text-align:right;">3</td></tr>
+        <tr><td>3. Derleyici / Yorumlay&#305;c&#305; Mimarisi</td><td style="text-align:right;">5</td></tr>
+        <tr><td>4. Standart K&uuml;t&uuml;phane ve Girdi / &Ccedil;&#305;kt&#305;</td><td style="text-align:right;">6</td></tr>
+        <tr><td>5. &Ouml;rnek Kod Uygulamalar&#305;</td><td style="text-align:right;">6</td></tr>
+        <tr><td>6. Geli&#351;tirme Ortam&#305; ve Ara&ccedil;lar</td><td style="text-align:right;">7</td></tr>
+        <tr><td>7. Hata Y&ouml;netimi</td><td style="text-align:right;">8</td></tr>
+        <tr><td>8. Sonu&ccedil; ve Gelecek &Ccedil;al&#305;&#351;malar</td><td style="text-align:right;">8</td></tr>
+        <tr><td>9. Kaynak&ccedil;a</td><td style="text-align:right;">9</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="page page-break">
+    <h2>1. Kapak ve Giri&#351;</h2>
+    <p><strong>Dilin Ad&#305;:</strong> MUIN</p>
+    <p><strong>Tasar&#305;m Felsefesi:</strong> MUIN, T&uuml;rk&ccedil;e anahtar kelimeler ile kod yazmay&#305; kolayla&#351;t&#305;rmak i&ccedil;in geli&#351;tirilmi&#351; e&#287;itsel bir programlama dilidir. Projenin temel amac&#305;, &ouml;zellikle programlama &ouml;&#287;renme s&uuml;recinin ba&#351;&#305;nda olan kullan&#305;c&#305;lar i&ccedil;in kavramsal bariyerleri azaltmakt&#305;r. Bu nedenle dilde karar yap&#305;lar&#305;, d&ouml;ng&uuml;ler, veri tipleri ve girdi/&ccedil;&#305;kt&#305; komutlar&#305; T&uuml;rk&ccedil;e terimlerle ifade edilmi&#351;tir.</p>
+    <p><strong>Hedef Kitle:</strong> Programlamaya yeni ba&#351;layan &ouml;&#287;renciler, temel algoritma mant&#305;&#287;&#305;n&#305; anlamak isteyen kullan&#305;c&#305;lar ve T&uuml;rk&ccedil;e odakl&#305; bir dil tasar&#305;m denemesi incelemek isteyen geli&#351;tiriciler.</p>
+    <p><strong>Dilin T&uuml;r&uuml;:</strong> MUIN, mevcut uygulamas&#305;nda do&#287;rudan makine koduna derlenen ba&#287;&#305;ms&#305;z bir derleyici yerine, T&uuml;rk&ccedil;e s&ouml;zdizimini C++ koduna d&ouml;n&uuml;&#351;t&uuml;ren bir <em>transpiler</em> mant&#305;&#287;&#305; ile &ccedil;al&#305;&#351;maktad&#305;r. &Uuml;retilen C++ kodu daha sonra <code>g++</code> kullan&#305;larak derlenir. Dilin kendisi &ouml;&#287;retici ve yap&#305;sal bir karakter ta&#351;&#305;maktad&#305;r; IDE taraf&#305; ise nesneye y&ouml;nelik prensiplere g&ouml;re geli&#351;tirilmi&#351;tir.</p>
+
+    <h2>2. S&ouml;zdizimi ve Dil Bilgisi (Syntax &amp; Grammar)</h2>
+    <p>MUIN dilinde ana hedef, temel programlama kavramlar&#305;n&#305; T&uuml;rk&ccedil;e kar&#351;&#305;l&#305;klarla sunmakt&#305;r. Bu nedenle s&ouml;zdizimi m&uuml;mk&uuml;n oldu&#287;unca sade ve okunabilir tutulmu&#351;tur.</p>
+    <h3>2.1. Anahtar Kelimeler</h3>
+    <table>
+      <tr><th>MUIN Anahtar Kelimesi</th><th>Anlam&#305; / Arka Plan Kar&#351;&#305;l&#305;&#287;&#305;</th></tr>
+      <tr><td>eger</td><td>if</td></tr>
+      <tr><td>degilse</td><td>else</td></tr>
+      <tr><td>dongu</td><td>for</td></tr>
+      <tr><td>dogru</td><td>true</td></tr>
+      <tr><td>yanlis</td><td>false</td></tr>
+      <tr><td>ve</td><td>&amp;&amp;</td></tr>
+      <tr><td>veya</td><td>||</td></tr>
+      <tr><td>degil</td><td>!</td></tr>
+      <tr><td>sayi</td><td>int</td></tr>
+      <tr><td>metin</td><td>std::string</td></tr>
+      <tr><td>mantiksal</td><td>bool</td></tr>
+      <tr><td>yazdir(...)</td><td>Konsola sat&#305;r yazd&#305;rma</td></tr>
+      <tr><td>girdi(...)</td><td>Kullan&#305;c&#305;dan veri alma</td></tr>
+    </table>
+    <h3>2.2. De&#287;i&#351;ken Tan&#305;mlama</h3>
+    <p>MUIN dilinde veri tipleri T&uuml;rk&ccedil;e adlar ile ifade edilir. Temel tipler <code>sayi</code>, <code>metin</code> ve <code>mantiksal</code> olarak belirlenmi&#351;tir.</p>
+    <pre>sayi yas = 20;
+metin ad = "Abdul";
+mantiksal ogrenci = dogru;</pre>
+    <h3>2.3. Operat&ouml;rler</h3>
+    <ul>
+      <li>Aritmetik operat&ouml;rler: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
+      <li>Kar&#351;&#305;la&#351;t&#305;rma operat&ouml;rleri: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></li>
+      <li>Mant&#305;ksal operat&ouml;rler: <code>ve</code>, <code>veya</code>, <code>degil</code></li>
+    </ul>
+    <h3>2.4. EBNF Benzeri Gramer Kurallar&#305;</h3>
+    <pre>program         = { ifade } ;
+ifade           = degisken_tanimi | atama | yazdirma | girdi | kosul | dongu | yorum ;
+degisken_tanimi = tip kimlik [ "=" deger ] ";" ;
+tip             = "sayi" | "metin" | "mantiksal" ;
+yazdirma        = "yazdir" "(" ifade_listesi ")" ";" ;
+girdi           = "girdi" "(" [ metin_sabiti "," ] kimlik ")" ";" ;
+kosul           = "eger" "(" kosul_ifadesi ")" blok [ "degilse" blok ] ;
+dongu           = "dongu" "(" baslangic ";" kosul_ifadesi ";" artis ")" blok ;
+blok            = "{" { ifade } "}" ;</pre>
+    <div class="note">
+      <p>Bu gramer, dilin hedeflenen yap&#305;s&#305;n&#305; tan&#305;mlamaktad&#305;r. Uygulaman&#305;n mevcut s&uuml;r&uuml;m&uuml;nde ayr&#305; bir AST tabanl&#305; parser bulunmamakta; buna kar&#351;&#305;l&#305;k bu yap&#305;lar kontroll&uuml; regex d&ouml;n&uuml;&#351;&uuml;mleri ile desteklenmektedir.</p>
+    </div>
+
+    <h2>3. Derleyici / Yorumlay&#305;c&#305; Mimarisi (Compiler Architecture)</h2>
+    <p>MUIN dilinin arka planda &ccedil;al&#305;&#351;ma modeli, tam bir derleyici zinciri yerine T&uuml;rk&ccedil;e s&ouml;zdizimini C++ koduna d&ouml;n&uuml;&#351;t&uuml;ren ve ard&#305;ndan yerel derleyici ile &ccedil;al&#305;&#351;t&#305;ran bir yap&#305; &uuml;zerine kuruludur.</p>
+    <h3>3.1. S&ouml;zc&uuml;k Analizi (Lexical Analysis / Scanner)</h3>
+    <p>MUIN kodu karakter karakter taran&#305;r. Bu i&#351;lem s&#305;ras&#305;nda metin sabitleri ve tek sat&#305;rl&#305; yorumlar korunur. Anahtar kelime olarak tespit edilen b&ouml;l&uuml;mler, tan&#305;ml&#305; kar&#351;&#305;l&#305;klar&#305; ile de&#287;i&#351;tirilir. Bu sayede <code>eger</code>, <code>degilse</code>, <code>dongu</code> gibi kelimeler sistem taraf&#305;ndan d&ouml;n&uuml;&#351;t&uuml;r&uuml;lebilir hale gelir.</p>
+    <h3>3.2. S&ouml;zdizimi Analizi (Syntax Analysis / Parser)</h3>
+    <p>Mevcut s&uuml;r&uuml;mde klasik anlamda ayr&#305; bir parser ve soyut s&ouml;zdizimi a&#287;ac&#305; yoktur. Bunun yerine belirli s&ouml;zdizimsel kal&#305;plar regex tabanl&#305; olarak tan&#305;n&#305;r. &Ouml;rne&#287;in <code>dongu</code> yap&#305;lar&#305; <code>for</code> d&ouml;ng&uuml;s&uuml;ne, <code>yazdir(...)</code> komutlar&#305; <code>std::cout</code> ifadelerine, <code>girdi(...)</code> komutlar&#305; ise uygun C++ girdi koduna d&ouml;n&uuml;&#351;t&uuml;r&uuml;l&uuml;r.</p>
+    <h3>3.3. Anlamsal Analiz (Semantic Analysis)</h3>
+    <p>Anlamsal denetim bu s&uuml;r&uuml;mde s&#305;n&#305;rl&#305; tutulmu&#351;tur. Sistem, &ouml;zellikle <code>girdi(...)</code> komutunda kullan&#305;lan de&#287;i&#351;kenin &ouml;nceden tan&#305;ml&#305; olup olmad&#305;&#287;&#305;n&#305; ve de&#287;i&#351;ken tipini kontrol eder. Bunun d&#305;&#351;&#305;ndaki tip uyu&#351;mazl&#305;klar&#305; ve sentaktik hatalar a&#287;&#305;rl&#305;kl&#305; olarak C++ derleyicisi taraf&#305;ndan raporlan&#305;r.</p>
+    <h3>3.4. Kod &Uuml;retimi (Code Generation)</h3>
+    <p>D&ouml;n&uuml;&#351;&uuml;m sonucunda &uuml;retilen &ccedil;&#305;kt&#305; C++17 kaynak kodudur. Sistem &ouml;nce gerekli <code>#include</code> sat&#305;rlar&#305;n&#305; ekler, daha sonra d&ouml;n&uuml;&#351;t&uuml;r&uuml;len MUIN kodunu <code>int main()</code> blo&#287;u i&ccedil;ine yerle&#351;tirir. Son a&#351;amada olu&#351;an ge&ccedil;ici C++ dosyas&#305; <code>g++</code> ile derlenir ve &ccedil;al&#305;&#351;t&#305;r&#305;l&#305;r.</p>
+  </div>
+
+  <div class="page page-break">
+    <h2>4. Standart K&uuml;t&uuml;phane ve Girdi / &Ccedil;&#305;kt&#305;</h2>
+    <ul>
+      <li><strong>Ekrana Yazd&#305;rma:</strong> <code>yazdir(...)</code> komutu kullan&#305;l&#305;r. Bu komut C++ taraf&#305;nda <code>std::cout &lt;&lt; ... &lt;&lt; std::endl;</code> yap&#305;s&#305;na d&ouml;n&uuml;&#351;t&uuml;r&uuml;l&uuml;r.</li>
+      <li><strong>Kullan&#305;c&#305;dan Veri Alma:</strong> <code>girdi(degisken)</code> veya <code>girdi("Mesaj", degisken)</code> bi&ccedil;imleri desteklenir. IDE i&ccedil;inde bu de&#287;erler &ouml;nce k&uuml;&ccedil;&uuml;k girdi pencereleri ile al&#305;n&#305;r, daha sonra &ccedil;al&#305;&#351;an programa standart girdi olarak iletilir.</li>
+      <li><strong>Dahili Fonksiyonlar:</strong> Mevcut s&uuml;r&uuml;mde ayr&#305; bir zengin standart k&uuml;t&uuml;phane bulunmamaktad&#305;r. Proje daha &ccedil;ok temel kontrol yap&#305;lar&#305;, de&#287;i&#351;kenler ve girdi/&ccedil;&#305;kt&#305; mekanizmalar&#305;na odaklanmaktad&#305;r.</li>
+    </ul>
+
+    <h2>5. &Ouml;rnek Kod Uygulamalar&#305;</h2>
+    <h3>5.1. Merhaba D&uuml;nya</h3>
+    <pre>yazdir("Merhaba Dunya");</pre>
+    <h3>5.2. Ko&#351;ul ve D&ouml;ng&uuml; Kullanan Basit Uygulama</h3>
+    <pre>sayi toplam = 0;
+
+dongu (sayi i = 1; i &lt;= 5; i = i + 1) {
+    toplam = toplam + i;
+}
+
+eger (toplam &gt; 10) {
+    yazdir("Toplam 10'dan buyuktur.");
+} degilse {
+    yazdir("Toplam 10 veya daha kucuktur.");
+}
+
+yazdir(toplam);</pre>
+    <h3>5.3. Faktoriyel Hesab&#305;</h3>
+    <pre>sayi n = 5;
+sayi sonuc = 1;
+
+dongu (sayi i = 1; i &lt;= n; i = i + 1) {
+    sonuc = sonuc * i;
+}
+
+yazdir("Faktoriyel Sonucu:");
+yazdir(sonuc);</pre>
+    <p>Bu &ouml;rnekler, MUIN dilinin de&#287;i&#351;ken tan&#305;mlama, karar yap&#305;lar&#305;, d&ouml;ng&uuml;ler ve konsol &ccedil;&#305;kt&#305;s&#305; &uuml;retme yeteneklerini g&ouml;stermektedir. Proje klas&ouml;r&uuml; i&ccedil;inde ayr&#305;ca <code>01-merhaba.muin</code>, <code>02-kosul.muin</code>, <code>03-dongu.muin</code> ve <code>04-girdi.muin</code> isimli haz&#305;r &ouml;rnekler de yer almaktad&#305;r.</p>
+
+    <h2>6. Geli&#351;tirme Ortam&#305; ve Ara&ccedil;lar</h2>
+    <ul>
+      <li>IDE uygulamas&#305; C# dili ile, .NET 10 ve WPF kullan&#305;larak geli&#351;tirilmi&#351;tir.</li>
+      <li>Uygulama mimarisinde MVVM ve katmanl&#305; proje yap&#305;s&#305; kullan&#305;lm&#305;&#351;t&#305;r: <code>IDE.App</code>, <code>IDE.Core</code>, <code>IDE.Infrastructure</code> ve <code>IDE.Services</code>.</li>
+      <li>Ba&#287;&#305;ml&#305;l&#305;k y&ouml;netimi i&ccedil;in <code>Microsoft.Extensions.DependencyInjection</code> tercih edilmi&#351;tir.</li>
+      <li>Kod edit&ouml;r&uuml; i&ccedil;in <code>AvalonEdit</code>, ikonlar i&ccedil;in <code>MahApps.Metro.IconPacks.Material</code> kullan&#305;lm&#305;&#351;t&#305;r.</li>
+      <li>MUIN diline ait s&ouml;zdizimi bilgileri <code>muin-syntax.json</code> dosyas&#305;ndan okunmaktad&#305;r.</li>
+      <li>Yerel &ccedil;al&#305;&#351;t&#305;rma altyap&#305;s&#305;nda C, C++, C#, Python, JavaScript ve MUIN dosyalar&#305; i&ccedil;in farkl&#305; &ccedil;al&#305;&#351;t&#305;rma yollar&#305; tan&#305;mlanm&#305;&#351;t&#305;r.</li>
+      <li>MUIN dosyalar&#305; i&ccedil;in d&ouml;n&uuml;&#351;&uuml;m sonras&#305;nda <code>g++</code> ile yerel derleme yap&#305;lmakta, bu ama&ccedil;la projede WinLibs tabanl&#305; derleyici paketi de kullan&#305;lmaktad&#305;r.</li>
+    </ul>
+
+    <h2>7. Hata Y&ouml;netimi (Error Handling)</h2>
+    <p>Projede hata y&ouml;netimi iki temel katmanda ele al&#305;nm&#305;&#351;t&#305;r. Birinci katman, IDE i&ccedil;indeki servislerin &uuml;retti&#287;i T&uuml;rk&ccedil;e hata mesajlar&#305;d&#305;r. &Ouml;rne&#287;in bo&#351; kod &ccedil;al&#305;&#351;t&#305;rma denemelerinde, kaydetme hatalar&#305;nda veya etkin dosya bulunmad&#305;&#287;&#305;nda sistem anla&#351;&#305;l&#305;r mesajlar d&ouml;nd&uuml;rmektedir.</p>
+    <p>&#304;kinci katman ise MUIN d&ouml;n&uuml;&#351;t&uuml;rme ve C++ derleme s&uuml;recidir. <code>girdi(...)</code> i&ccedil;in tan&#305;ms&#305;z bir de&#287;i&#351;ken kullan&#305;lmas&#305; halinde sistem d&ouml;n&uuml;&#351;t&uuml;rme hatas&#305; vermektedir. Daha genel sentaktik veya tip hatalar&#305;n&#305;n bir b&ouml;l&uuml;m&uuml; ise C++ derleyicisinden gelen tan&#305;larla &ccedil;&#305;kt&#305; panelinde g&ouml;sterilmektedir.</p>
+    <p>Mevcut s&uuml;r&uuml;mde hata mesajlar&#305;n&#305;n b&uuml;y&uuml;k b&ouml;l&uuml;m&uuml; T&uuml;rk&ccedil;edir; ancak alt seviyede derleyici tan&#305;lar&#305; kullan&#305;lan arac&#305;n diline ba&#287;l&#305; kalabilmektedir. Bu alan, ilerleyen geli&#351;tirmeler i&ccedil;in a&ccedil;&#305;k bir iyile&#351;tirme noktad&#305;r.</p>
+
+    <h2>8. Sonu&ccedil; ve Gelecek &Ccedil;al&#305;&#351;malar</h2>
+    <p>MUIN projesi, T&uuml;rk&ccedil;e tabanl&#305; bir programlama dili olu&#351;turma fikrini &ccedil;al&#305;&#351;an bir prototip olarak ba&#351;ar&#305;l&#305; bi&ccedil;imde ger&ccedil;ekle&#351;tirmi&#351;tir. Proje yaln&#305;zca dil s&ouml;zdizimini tan&#305;mlamakla kalmam&#305;&#351;, ayn&#305; zamanda bu dili kullanmak i&ccedil;in sekmeli edit&ouml;r, dosya gezgini, kaydetme sistemi, &ccedil;&#305;kt&#305; paneli ve do&#287;rudan &ccedil;al&#305;&#351;t&#305;rma altyap&#305;s&#305; sunan bir IDE de ortaya koymu&#351;tur.</p>
+    <p>Bununla birlikte mevcut s&uuml;r&uuml;m&uuml;n baz&#305; k&#305;s&#305;tlar&#305; vard&#305;r. Dil i&ccedil;inde hen&uuml;z fonksiyon, s&#305;n&#305;f, dizi, mod&uuml;l ve geli&#351;mi&#351; standart k&uuml;t&uuml;phane deste&#287;i bulunmamaktad&#305;r. Ayr&#305;ca ger&ccedil;ek bir lexer + parser + AST yap&#305;s&#305; olmad&#305;&#287;&#305; i&ccedil;in dil geni&#351;ledik&ccedil;e regex tabanl&#305; mimarinin bak&#305;m maliyeti artabilir.</p>
+    <p>Gelecekte a&#351;a&#287;&#305;daki geli&#351;tirmeler planlanabilir:</p>
+    <ul>
+      <li>Tam bir lexer, parser ve AST yap&#305;s&#305; olu&#351;turulmas&#305;</li>
+      <li>Daha g&uuml;&ccedil;l&uuml; anlamsal analiz ve tip denetimi</li>
+      <li>Fonksiyon, s&#305;n&#305;f ve nesne y&ouml;nelimli programlama deste&#287;i</li>
+      <li>Daha zengin T&uuml;rk&ccedil;e standart k&uuml;t&uuml;phane</li>
+      <li>Sat&#305;r bazl&#305; hata g&ouml;sterimi, otomatik tamamlama ve debugger benzeri IDE yetenekleri</li>
+      <li>Do&#287;rudan <code>.muin</code> uzant&#305;s&#305; i&ccedil;in ayr&#305; da&#287;&#305;t&#305;m ve paketleme deste&#287;i</li>
+    </ul>
+
+    <h2>9. Kaynak&ccedil;a</h2>
+    <ul>
+      <li>Proje README dosyas&#305;</li>
+      <li>MUIN-KOMUTLARI.txt</li>
+      <li>IDE.Services/Language/MuinTranspiler.cs</li>
+      <li>IDE.Services/Execution/RealExecutionService.cs</li>
+      <li>IDE.App/MainWindow.xaml ve ilgili ViewModel dosyalar&#305;</li>
+      <li>Kastamonu &Uuml;niversitesi resmi web sitesi &uuml;zerinden al&#305;nan kurumsal logo</li>
+    </ul>
+    <p class="source-line">Logo kayna&#287;&#305;: Kastamonu &Uuml;niversitesi resmi web sitesi, eri&#351;im tarihi 01.04.2026.</p>
+  </div>
+</body>
+</html>

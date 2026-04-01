@@ -1,0 +1,3 @@
+run=exec terminal bim ~/PROJE_NOTLARI.md
+title=Proje Notlari
+icon=file

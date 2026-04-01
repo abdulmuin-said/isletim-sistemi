@@ -1,0 +1,9 @@
+#!/bin/esh
+
+# Start wallpaper
+cd ~/Desktop
+file-browser --wallpaper &
+cd ~
+
+# Replace us with the panel
+exec panel --really

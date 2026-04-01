@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MuinOS Proje Raporu</title>
+  <style type="text/css">
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #111111;
+      background: #f4f1ea;
+      font-family: "Times New Roman", serif;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 12mm auto;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+      padding: 22mm 20mm;
+      position: relative;
+    }
+    .page-break { page-break-before: always; }
+    .cover-page {
+      padding-top: 18mm;
+      padding-bottom: 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5pt solid #1d1d1d;
+      box-shadow: inset 0 0 0 10pt #f7f7f7;
+    }
+    .cover-top {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo-frame {
+      width: 58mm;
+      margin: 0 0 12mm 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo {
+      width: 58mm;
+      max-width: 58mm;
+      margin: 0;
+      display: block;
+    }
+    .university {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.8pt;
+      margin-bottom: 6pt;
+      text-transform: uppercase;
+    }
+    .department { font-size: 12.5pt; margin-bottom: 2pt; }
+    .course { font-size: 12pt; margin-bottom: 18mm; }
+    .title-box {
+      border-top: 2.5pt solid #7a1216;
+      border-bottom: 2.5pt solid #7a1216;
+      padding: 12mm 8mm;
+      margin: 0 8mm;
+      text-align: center;
+      background: linear-gradient(180deg, #fbfbfb 0%, #f3f3f3 100%);
+    }
+    .title-main {
+      font-size: 21pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6pt;
+      margin-bottom: 8pt;
+    }
+    .title-sub {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #7a1216;
+      letter-spacing: 0.5pt;
+    }
+    .cover-info {
+      width: 78%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+    .cover-info td {
+      border: 1pt solid #2f2f2f;
+      padding: 8pt 10pt;
+    }
+    .cover-info td:first-child {
+      width: 38%;
+      font-weight: 700;
+      background: #f0f0f0;
+    }
+    .cover-footer {
+      text-align: center;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.5pt;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10pt;
+      margin-bottom: 12pt;
+    }
+    .section-index {
+      width: 28pt;
+      height: 28pt;
+      border: 1pt solid #7a1216;
+      background: #7a1216;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 11pt;
+      flex: 0 0 auto;
+    }
+    h1, h2, h3 {
+      margin: 0 0 10pt 0;
+      font-family: "Times New Roman", serif;
+      color: #111111;
+    }
+    h1 { font-size: 18pt; text-align: center; }
+    h2 {
+      font-size: 14pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid #7a1216;
+      margin-top: 20pt;
+      flex: 1;
+    }
+    h3 { font-size: 12.5pt; margin-top: 14pt; color: #111111; }
+    p { margin: 0 0 8pt 0; text-align: justify; }
+    ul.clean { margin: 0 0 10pt 18pt; padding: 0; }
+    ul.clean li { margin-bottom: 5pt; }
+    .toc {
+      border: 1pt solid #2f2f2f;
+      padding: 12pt 14pt;
+      background: #fbfbfb;
+      margin-bottom: 18pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8pt 18pt;
+    }
+    .toc a {
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1pt solid #d8d8d8;
+      padding-bottom: 4pt;
+      font-weight: 400;
+    }
+    table, .summary-table, .matrix, .cover-info {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt 0;
+    }
+    th, td {
+      border: 1pt solid #2f2f2f;
+      padding: 7pt 8pt;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #efefef; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14pt;
+    }
+    .card, .diagram, .note, .figure {
+      border: 1pt solid #2f2f2f;
+      background: #fbfbfb;
+      padding: 10pt 12pt;
+    }
+    .diagram-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10pt;
+      margin-bottom: 10pt;
+    }
+    .diagram-row.three { grid-template-columns: repeat(3, 1fr); }
+    .node {
+      border: 1pt solid #2f2f2f;
+      background: #ffffff;
+      padding: 10pt;
+      min-height: 68pt;
+    }
+    .node strong { display: block; margin-bottom: 4pt; }
+    .arrow { text-align: center; font-size: 18pt; font-weight: 700; margin: 2pt 0 8pt 0; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10pt;
+      margin-top: 12pt;
+    }
+    .metric {
+      border: 1pt solid #2f2f2f;
+      background: #fbfbfb;
+      padding: 10pt 12pt;
+    }
+    .metric .k {
+      font-size: 10pt;
+      color: #333333;
+      margin-bottom: 6pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+    }
+    .metric .v { font-size: 16pt; font-weight: 700; }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12pt;
+      margin-top: 12pt;
+    }
+    .figure { padding: 0; overflow: hidden; }
+    .figure img { width: 100%; display: block; }
+    .figure figcaption {
+      padding: 8pt 10pt;
+      font-size: 10.5pt;
+      background: #f6f6f6;
+    }
+    .code {
+      border: 1pt solid #2f2f2f;
+      background: #fafafa;
+      padding: 10pt 12pt;
+      white-space: pre-wrap;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5pt;
+      margin: 8pt 0 12pt 0;
+    }
+    .note {
+      border-left: 4pt solid #7a1216;
+      background: #f9f5f5;
+    }
+    .placeholder-inline {
+      color: #7a1216;
+      font-weight: 700;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        width: 210mm;
+        min-height: auto;
+        margin: 0;
+        padding: 22mm 20mm;
+        box-shadow: none;
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+      .page:last-child { page-break-after: auto; }
+      .page-break { page-break-before: auto; }
+    }
+    @media (max-width: 1100px) {
+      .page { width: 100%; min-height: auto; }
+      .toc, .grid-2, .metrics, .diagram-row, .diagram-row.three, .visual-grid { grid-template-columns: 1fr; }
+      .cover-info { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover-page">
+    <div class="cover-top">
+      <div class="logo-frame">
+        <img class="logo" alt="Kastamonu Üniversitesi Logosu" src="kastamonu_logo.jpg">
+      </div>
+      <div class="university">Kastamonu Üniversitesi</div>
+      <div class="department">Bilgisayar Mühendisliği Bölümü</div>
+      <div class="course">İşletim Sistemi Tasarımı Dersi</div>
+    </div>
+    <div class="title-box">
+      <div class="title-main">MuinOS x86-64 Tabanlı Grafik Arayüzlü İşletim Sistemi Tasarımı</div>
+      <div class="title-sub">Proje Raporu</div>
+    </div>
+    <table class="cover-info">
+      <tr><td>Hazırlayan</td><td>Abdul Muin Said</td></tr>
+      <tr><td>Öğrenci No</td><td>244410106</td></tr>
+      <tr><td>Program</td><td>Bilgisayar Mühendisliği</td></tr>
+      <tr><td>Konu</td><td>MuinOS işletim sistemi mimarisi ve özelleştirme çalışmaları</td></tr>
+    </table>
+    <div class="cover-footer">Kastamonu - 2026</div>
+  </section>
+
+  <section class="page page-break">
+    <div class="section-head"><div class="section-index">I</div><h2>İçindekiler ve Yönetici Özeti</h2></div>
+    <p>
+      Bu rapor, örnek proje rapor formatına uygun olacak şekilde düzenlenmiş; ancak içerik kısmı doğrudan MuinOS projesinin mevcut teknik yapısına göre doldurulmuştur.
+      Rapor, hem sistem mimarisini hem de proje kapsamında yapılan görünür özelleştirmeleri birlikte değerlendirmektedir.
+    </p>
+    <div class="toc">
+      <a href="#ozet">1. Özet ve Abstract</a>
+      <a href="#giris">2. Giriş</a>
+      <a href="#mimari">3. Sistem Mimarisi</a>
+      <a href="#bilesenler">4. Temel Bileşenler ve Tasarım Kararları</a>
+      <a href="#muinos">5. MuinOS Özelleştirmeleri</a>
+      <a href="#kod">6. Uygulama ve Kod Yapısı</a>
+      <a href="#test">7. Test, Derleme ve Analiz</a>
+      <a href="#zorluk">8. Karşılaşılan Zorluklar ve Çözümler</a>
+      <a href="#sonuc">9. Sonuç</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="k">Hedef Mimari</div><div class="v">x86-64</div></div>
+      <div class="metric"><div class="k">Önyükleme</div><div class="v">BIOS / EFI</div></div>
+      <div class="metric"><div class="k">Çekirdek Yapısı</div><div class="v">Monolitik</div></div>
+      <div class="metric"><div class="k">ISO Çıktısı</div><div class="v">7.75 MB</div></div>
+    </div>
+    <table class="summary-table" style="margin-top:20px">
+      <thead><tr><th>Değerlendirme Alanı</th><th>Özet Bilgi</th></tr></thead>
+      <tbody>
+        <tr><td>Proje Türü</td><td>x86-64 tabanlı, masaüstü arayüzüne sahip, önyüklenebilir ISO üreten eğitim amaçlı işletim sistemi uyarlaması</td></tr>
+        <tr><td>Çekirdek Başlangıcı</td><td>Multiboot verisi işlenerek GDT, IDT, TSS ve PML4 tabanlı bellek yönetimi hazırlanır</td></tr>
+        <tr><td>Dosya Sistemi</td><td>Başlangıçta sıkıştırılmış ramdisk açılır, VFS üzerinden tarfs ve diğer sanal dosya sistemleri bağlanır</td></tr>
+        <tr><td>Kullanıcı Alanı</td><td>Compositor, panel, terminal, dosya yöneticisi ve diğer uygulamalar üzerinden grafik oturum sağlanır</td></tr>
+        <tr><td>Özelleştirmeler</td><td>MuinOS adı, özel duvar kağıdı, giriş logosu, sade menü, canlı oturum parolası ve proje notları eklenmiştir</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page page-break" id="ozet">
+    <div class="section-head"><div class="section-index">1</div><h2>Özet (Abstract)</h2></div>
+    <p>
+      Bu proje kapsamında MuinOS adı verilen, x86-64 mimarisine yönelik eğitim amaçlı bir işletim sistemi uyarlaması hazırlanmıştır. Sistem; önyüklenebilir ISO imajı üretebilmekte,
+      sanal makine üzerinde çalıştırılabilmekte, grafik masaüstü oturumu sunmakta ve temel kullanıcı alanı uygulamalarını barındırmaktadır.
+    </p>
+    <p>
+      Çalışmada önyükleme zinciri, çekirdek başlangıç akışı, bellek yönetimi, süreç zamanlama yapısı, kesme yönetimi, sistem çağrıları ve sanal dosya sistemi katmanı incelenmiştir.
+      Ayrıca proje kapsamında görünür sistem kimliği MuinOS olarak yeniden düzenlenmiş; giriş ekranı, duvar kağıdı, öntanımlı parola, panel menüsü ve masaüstü kısayolları sadeleştirilmiştir.
+    </p>
+    <h3>Abstract</h3>
+    <p class="muted">
+      In this study, an educational x86-64 operating system adaptation named MuinOS was prepared. The system produces a bootable ISO image,
+      provides a graphical desktop session in a virtual machine, and includes core user-space applications.
+    </p>
+  </section>
+
+  <section class="page page-break" id="giris">
+    <div class="section-head"><div class="section-index">2</div><h2>Giriş</h2></div>
+    <h3>2.1 Projenin Amacı</h3>
+    <p>
+      Bu çalışmanın temel amacı, işletim sistemi bileşenlerini yalnızca teorik düzeyde incelemek yerine,
+      gerçek bir önyükleme zinciri ve çekirdek yapısı üzerinde uygulamalı biçimde değerlendirmektir.
+    </p>
+    <h3>2.2 Kapsam</h3>
+    <p>
+      Proje, x86-64 hedef mimarisine odaklanmaktadır. Sistem BIOS ve EFI tabanlı önyükleme yollarını destekleyebilen bir Live CD mantığı ile hazırlanmıştır.
+      Kullanıcı tarafında grafik oturumu, pencere yöneticisi/compositor, panel, terminal ve dosya gezgini yer almaktadır.
+    </p>
+    <h3>2.3 Kullanılan Teknolojiler</h3>
+    <table class="summary-table">
+      <thead><tr><th>Alan</th><th>Kullanılan Teknoloji</th><th>Açıklama</th></tr></thead>
+      <tbody>
+        <tr><td>Programlama Dilleri</td><td>C, C++, Assembly, Kuroko Script</td><td>Çekirdek, bootloader, kullanıcı alanı uygulamaları ve script tabanlı yardımcı araçlar</td></tr>
+        <tr><td>Derleme Ortamı</td><td>Linux/WSL, Docker</td><td>Çapraz derleyici ve araç zinciri Linux tabanlı olarak kullanılmıştır</td></tr>
+        <tr><td>Hedef Sistem</td><td>x86-64</td><td>Öncelikli hedef mimari 64 bit PC platformudur</td></tr>
+        <tr><td>Sanal Makine</td><td>QEMU / VirtualBox</td><td>ISO imajının çalıştırılması ve davranışının test edilmesi için kullanılır</td></tr>
+        <tr><td>Çıktı Biçimi</td><td>Bootable ISO</td><td>Canlı oturum açılabilen sistem imajı üretilmiştir</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="page page-break" id="mimari">
+    <div class="section-head"><div class="section-index">3</div><h2>Sistem Mimarisi (System Architecture)</h2></div>
+    <p>
+      MuinOS'un teknik yapısı, tek bir katmandan oluşan basit bir demo değil; önyükleyici, çekirdek, sanal dosya sistemi,
+      grafik katman ve kullanıcı alanı araçlarının birlikte çalıştığı çok katmanlı bir sistemdir.
+    </p>
+    <div class="diagram">
+      <div class="diagram-row">
+        <div class="node"><strong>Firmware</strong>BIOS veya EFI ortamı çalışır ve önyükleme denetimini boot ortamına devreder.</div>
+        <div class="node"><strong>Bootloader</strong>Menü, çekirdek komut satırı, BIOS/EFI ayrımı ve Multiboot uyumlu çekirdek yükleme işlemleri.</div>
+        <div class="node"><strong>Kernel</strong>GDT/IDT/TSS kurulumu, MMU başlatma, kesmeler, sürücüler, süreçler ve VFS.</div>
+        <div class="node"><strong>User Space</strong>Compositor, panel, terminal, dosya yöneticisi ve diğer uygulamalar.</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="diagram-row three">
+        <div class="node"><strong>Bellek Yönetimi</strong>Multiboot bellek haritası, fiziksel sayfa yönetimi, PML4 tabanlı sayfalama.</div>
+        <div class="node"><strong>Dosya Sistemi</strong>Ramdisk üzerinden tarfs, VFS düğümleri, procfs ve aygıt düğümleri.</div>
+        <div class="node"><strong>Görsel Katman</strong>Framebuffer sürücüsü, pencereleme, panel ve sadeleştirilmiş MuinOS masaüstü.</div>
+      </div>
+    </div>
+    <h3>3.1 Çekirdek Yapısı</h3>
+    <p>
+      İncelenen kaynak yapısına göre MuinOS, monolitik çekirdek yaklaşımına daha yakın bir mimariye sahiptir.
+      Süreç yönetimi, bellek yönetimi, VFS, kesme mekanizması, sürücüler ve çekirdek iç servisler aynı çekirdek adres alanı içinde konumlandırılmıştır.
+    </p>
+    <h3>3.2 Önyükleme Süreci</h3>
+    <p>
+      Boot katmanı BIOS ve EFI için ayrı yollar içerirken ortak konfigürasyon mantığı paylaşmaktadır. BIOS tarafında El Torito tabanlı CD önyüklemesi ve minimal ISO9660 erişimi kullanılır.
+      EFI tarafında bootloader doğrudan x86-64 modunda çalışır; çekirdek ve ramdisk dosyalarını belleğe taşır ve çekirdeğin Multiboot giriş noktasını çağırır.
+    </p>
+    <h3>3.3 Bellek Yönetimi</h3>
+    <p>
+      Çekirdek başlangıç kodunda Multiboot tarafından sağlanan bellek haritası okunur, kullanılabilir fiziksel alanlar belirlenir ve PML4 tabanlı x86-64 sayfalama sistemi hazırlanır.
+      Bu aşamada çekirdek yüksek adres alanında eşlenir ve MMU aktif hale getirilerek diğer servisler devreye alınır.
+    </p>
+    <div class="code">Özet akış:
+Firmware → Bootloader → Multiboot verisi → GDT/IDT/TSS → PML4/MMU → Ramdisk mount → VFS → init/start parametresi → grafik oturum</div>
+  </section>
+
+  <section class="page page-break" id="bilesenler">
+    <div class="section-head"><div class="section-index">4</div><h2>Temel Bileşenler ve Tasarım Kararları</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>4.1 Süreç Yönetimi</h3>
+        <p>
+          Süreç/scheduler katmanında çekirdeğin kullandığı temel kuyruk yapıları açık biçimde görülmektedir:
+          <strong>process_queue</strong> hazır görevleri, <strong>sleep_queue</strong> zamanlanmış uyku durumlarını,
+          <strong>reap_queue</strong> ise sonradan temizlenecek süreçleri tutmaktadır.
+        </p>
+        <p>
+          Kod yapısından hazır kuyruk için round-robin mantığı izlendiği anlaşılmaktadır. Çekirdek tarafından "process" terimi çoğu zaman bir iş parçacığını temsil ederken,
+          POSIX anlamındaki süreç daha çok ortak sayfalama, sinyal ve dosya tanımlayıcı tablolarını paylaşan thread grubu şeklinde modellenmektedir.
+        </p>
+      </div>
+      <div class="card">
+        <h3>4.2 Kesme Yönetimi</h3>
+        <p>
+          x86-64 tarafında IDT kurulumu, donanım kesmeleri ve istisna vektörleri için ayrıntılı olarak tanımlanmıştır.
+          Saat kesmeleri, PIC/PIT temelli temel olaylar ve kullanıcı alanı sistem çağrısı giriş noktası aynı mekanizma içinde ele alınır.
+        </p>
+        <p>Bu yapı, donanım olayları ile kullanıcı alanından gelen çekirdek taleplerinin ortak bir kayıt düzeni üzerinden işlenmesini sağlar.</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h3>4.3 Dosya Sistemi Katmanı</h3>
+        <p>
+          Sistem açılırken başlangıç ramdiski çözülür ve VFS katmanına bağlanır. Okuma ağırlıklı başlangıç dosya sistemi için <strong>ustar</strong> arşiv biçimini okuyan
+          <strong>tarfs</strong> kullanılır. Bunun yanında <strong>procfs</strong> ve aygıt düğümleri ile çekirdek içi bilgiler kullanıcı alanına sunulur.
+        </p>
+      </div>
+      <div class="card">
+        <h3>4.4 Sistem Çağrıları</h3>
+        <p>
+          x86-64 mimarisinde sistem çağrı numarası ve argümanlar register tabanlı olarak ele alınmaktadır.
+          Numara <strong>RAX</strong>, ilk argümanlar ise sırasıyla <strong>RDI</strong>, <strong>RSI</strong>, <strong>RDX</strong>, <strong>R10</strong> ve <strong>R8</strong> üzerinden çekirdeğe taşınmaktadır.
+        </p>
+      </div>
+    </div>
+    <h3>4.5 Grafik Katman ve Kullanıcı Deneyimi</h3>
+    <p>
+      MuinOS yalnızca çekirdek tabanlı bir iskelet değildir. Framebuffer sürücüsü, kompozitör, panel, terminal,
+      yardım tarayıcısı ve dosya gezgini gibi bileşenlerle grafik kullanım senaryosu sunmaktadır.
+    </p>
+    <table class="matrix">
+      <thead><tr><th>Bileşen</th><th>Görev</th><th>Projede Önemi</th></tr></thead>
+      <tbody>
+        <tr><td>Bootloader</td><td>BIOS/EFI menüsü, çekirdek ve ramdisk yükleme</td><td>Sistemin güvenli ve düzenli biçimde açılmasını sağlar</td></tr>
+        <tr><td>Kernel</td><td>MMU, VFS, scheduler, interrupt, syscall</td><td>Temel işletim sistemi servislerinin merkezidir</td></tr>
+        <tr><td>tarfs / ramdisk</td><td>Başlangıç dosya sistemi ve canlı dosya ağacı</td><td>Sistemin kendi kendine önyüklenebilir olmasını sağlar</td></tr>
+        <tr><td>Compositor / Panel</td><td>Grafik masaüstü ve pencere deneyimi</td><td>MuinOS'u kullanıcıya görünür ve etkileşimli hale getirir</td></tr>
+        <tr><td>Kuroko</td><td>Script dili ve yardımcı modüller</td><td>Esnek kullanıcı alanı araçlarının derlenmesini ve çalışmasını sağlar</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page page-break" id="muinos">
+    <div class="section-head"><div class="section-index">5</div><h2>MuinOS Özelleştirmeleri</h2></div>
+    <p>
+      Projenin bu aşamasında sistemin kullanıcıya görünen yüzü MuinOS kimliğine göre yeniden düzenlenmiştir.
+      Amaç, varsayılan masaüstü deneyimini sadeleştirip sistemi daha tutarlı bir eğitim ve demonstrasyon ortamına dönüştürmektir.
+    </p>
+    <ul class="clean">
+      <li>Sistem adı kullanıcı arayüzünde ve açılış metinlerinde <strong>MuinOS</strong> olarak güncellenmiştir.</li>
+      <li>Giriş ekranı, açılış metinleri, About pencereleri ve ilgili görünür yardımcı uygulamalar MuinOS kimliğine göre düzenlenmiştir.</li>
+      <li>Özel giriş logosu ve özel duvar kağıdı sisteme eklenmiştir.</li>
+      <li>Panel menüsü sadeleştirilmiş; terminal, dosyalar ve sistem bilgisi gibi temel bileşenler öne çıkarılmıştır.</li>
+      <li>Masaüstü kısayolları proje kullanımına uygun olacak şekilde sadeleştirilmiştir.</li>
+      <li>Canlı oturum için varsayılan kullanıcı/parola yapısı <strong>local / muinos</strong> olacak şekilde ayarlanmıştır.</li>
+      <li>İlk çalıştırma öğreticisi devre dışı bırakılarak daha doğrudan bir açılış deneyimi sağlanmıştır.</li>
+      <li>Yeni sistem imajı yeniden derlenmiş ve <strong>muinos_clean.iso</strong> üretilmiştir.</li>
+    </ul>
+    <div class="visual-grid">
+      <figure class="figure">
+        <img src="muinos-wallpaper.png" alt="MuinOS duvar kağıdı">
+        <figcaption>Şekil 1. MuinOS için hazırlanan masaüstü duvar kağıdı.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="page page-break" id="kod">
+    <div class="section-head"><div class="section-index">6</div><h2>Uygulama ve Kod Yapısı</h2></div>
+    <p>
+      Projenin klasör yapısı, her bileşenin sorumluluğunu ayrıştıracak şekilde organize edilmiştir.
+      Bu düzen, hem çekirdek geliştirmesini hem de kullanıcı alanı araçlarının takibini kolaylaştırmaktadır.
+    </p>
+    <table class="summary-table">
+      <thead><tr><th>Klasör</th><th>İçerik</th><th>Rapor Açısından Önemi</th></tr></thead>
+      <tbody>
+        <tr><td><code>boot/</code></td><td>BIOS/EFI önyükleyici, menü, ISO ve multiboot yardımcıları</td><td>Önyükleme zincirinin ilk halkası</td></tr>
+        <tr><td><code>kernel/</code></td><td>Mimariye özel başlangıç, scheduler, VFS, sürücüler, kesmeler</td><td>Sistemin çekirdek davranışını belirler</td></tr>
+        <tr><td><code>apps/</code></td><td>Terminal, dosya yöneticisi, about pencereleri ve kullanıcı araçları</td><td>MuinOS'un görünür uygulama katmanı</td></tr>
+        <tr><td><code>lib/</code></td><td>Kullanıcı alanı kitaplıkları ve yardımcı modüller</td><td>Uygulamaların ortak servislerini sağlar</td></tr>
+        <tr><td><code>base/</code></td><td>Canlı sistem dosya ağacı, görseller, oturum yapılandırmaları</td><td>MuinOS özelleştirmelerinin önemli bölümü burada yer alır</td></tr>
+        <tr><td><code>util/</code></td><td>Derleme, packaging, disk oluşturma ve yardımcı scriptler</td><td>ISO üretim zincirini yönetir</td></tr>
+      </tbody>
+    </table>
+    <h3>6.1 Kritik Kod Alanları</h3>
+    <ul class="clean">
+      <li><code>kernel/arch/x86_64/main.c</code>: Multiboot verisinin yorumlanması, GDT/IDT kurulumu, MMU başlatma, ramdisk bağlama</li>
+      <li><code>kernel/sys/process.c</code>: süreç yapısı, hazır kuyruk, round-robin planlama ve görev geçişi</li>
+      <li><code>kernel/vfs/tarfs.c</code>: başlangıç arşivini okuyan salt-okunur tar tabanlı dosya sistemi</li>
+      <li><code>kernel/arch/x86_64/idt.c</code>: kesme tablosu ve sistem çağrısı giriş vektörü</li>
+      <li><code>boot/config.c</code>: açılış menüsü ve görünür boot metinleri</li>
+      <li><code>util/build-in-docker.sh</code> ve <code>Makefile</code>: derleme zinciri ve ISO üretimi</li>
+    </ul>
+    <h3>6.2 Derleme Komut Akışı</h3>
+    <div class="code"># Docker tabanlı derleme akışı
+make util/local/bin/kuroko
+make base/lib/libc.so
+make -j4
+
+# x86_64 ISO üretimi
+xorriso -as mkisofs ... -o image.iso cdrom</div>
+    <p>
+      Makefile içinde hedef mimariye bağlı çapraz derleyici değişkenleri tanımlanmış; <code>${TARGET}-gcc</code>,
+      <code>${TARGET}-g++</code>, <code>${TARGET}-as</code> gibi araçlar kullanılarak hem çekirdek hem de kullanıcı alanı bileşenleri derlenmiştir.
+    </p>
+  </section>
+
+  <section class="page page-break" id="test">
+    <div class="section-head"><div class="section-index">7</div><h2>Test, Derleme ve Analiz</h2></div>
+    <h3>7.1 Test Senaryoları</h3>
+    <ul class="clean">
+      <li>WSL/Linux ortamında derleme scriptlerinin çalıştırılması</li>
+      <li>Çapraz derleyici ve Kuroko araç zinciri ile ISO dosyasının yeniden üretilmesi</li>
+      <li>Yeni ISO çıktısının sanal makine üzerinde kullanılabilirliğinin doğrulanması</li>
+      <li>Kullanıcıya görünen MuinOS marka/metin değişikliklerinin açılış ve masaüstü bileşenlerinde kontrol edilmesi</li>
+    </ul>
+    <h3>7.2 Derleme Ortamı</h3>
+    <p>
+      Derleme aşamasında WSL üzerinde Linux araçları ve Docker tabanlı build zinciri kullanılmıştır.
+      Özellikle <code>util/build-in-docker.sh</code> scripti, yerel kullanıcı kimliği ile derleme yapacak şekilde yapılandırılmıştır.
+      Bu akışta önce Kuroko yorumlayıcısı, ardından libc ve kullanıcı alanı bileşenleri, son aşamada ise ISO imajı üretilmektedir.
+    </p>
+    <table class="summary-table">
+      <thead><tr><th>Test Alanı</th><th>Durum</th><th>Açıklama</th></tr></thead>
+      <tbody>
+        <tr><td>Script uyumluluğu</td><td>Başarılı</td><td>CRLF kaynaklı sorunlar giderilmiş, Linux tarafında shell scriptleri çalışabilir hale getirilmiştir</td></tr>
+        <tr><td>ISO üretimi</td><td>Başarılı</td><td>Yeni temiz sistem imajı üretilmiş ve <code>muinos_clean.iso</code> olarak kaydedilmiştir</td></tr>
+        <tr><td>Markalama kontrolü</td><td>Başarılı</td><td>Kullanıcıya görünen metinlerde MuinOS adı etkin hale getirilmiştir</td></tr>
+        <tr><td>VirtualBox açılışı</td><td>Ortam bağımlı</td><td>64 bit sanallaştırma desteği kapalıysa sistem açılışta işlemci uyarısı verebilir</td></tr>
+      </tbody>
+    </table>
+    <h3>7.3 Performans ve Gözlemler</h3>
+    <p>
+      MuinOS, büyük ölçekli modern masaüstü işletim sistemleriyle karşılaştırılacak bir genel amaçlı platform değil;
+      daha çok sistem bileşenlerinin anlaşılmasını kolaylaştıran eğitim odaklı bir yapı sunmaktadır.
+    </p>
+  </section>
+
+  <section class="page page-break" id="zorluk">
+    <div class="section-head"><div class="section-index">8</div><h2>Karşılaşılan Zorluklar ve Çözümler</h2></div>
+    <h3>8.1 Satır Sonu Uyumsuzluğu</h3>
+    <p>
+      Windows ve Linux araçlarının birlikte kullanıldığı ortamlarda shell script dosyalarında <strong>CRLF</strong> satır sonu problemi ortaya çıkmıştır.
+      Çözüm olarak ilgili scriptler <strong>LF</strong> formatına dönüştürülmüş ve tekrar bozulmayı önlemek için uygun bir <code>.gitattributes</code> yapılandırması eklenmiştir.
+    </p>
+    <h3>8.2 ISO Dosyasının Kilitlenmesi</h3>
+    <p>
+      Sanal makine tarafından kullanımdaki ISO dosyasının üzerine yazma denemelerinde izin hatası görülmüştür.
+      Bunun önüne geçmek için yeni imaj farklı ad ile üretilmiş ve <code>muinos_clean.iso</code> kullanıma alınmıştır.
+    </p>
+    <h3>8.3 Sanal Makine 64 Bit Desteği</h3>
+    <p>
+      VirtualBox üzerinde açılış sırasında 64 bit işlemci desteği uyarısı alınabilmektedir. Bu durum çoğunlukla sistemin kendisinden değil;
+      ana makinede BIOS/UEFI sanallaştırma desteğinin kapalı olması, Hyper-V çakışması veya sanal makinenin yanlış türde kurulması nedeniyle oluşur.
+    </p>
+    <h3>8.4 Kullanıcı Deneyiminin Sadeleştirilmesi</h3>
+    <p>
+      Varsayılan sistemde fazla sayıda görünür öğe ve marka izi bulunması, rapor ve sunum için daha temiz bir deneyim ihtiyacı doğurmuştur.
+      Bu nedenle giriş ekranı, about pencereleri, masaüstü kısayolları ve panel menüsü yeniden düzenlenmiş; MuinOS kimliği daha belirgin hale getirilmiştir.
+    </p>
+  </section>
+
+  <section class="page page-break" id="sonuc">
+    <div class="section-head"><div class="section-index">9</div><h2>Sonuç</h2></div>
+    <p>
+      MuinOS projesi, işletim sistemi derslerinde ele alınan temel kavramların tek tek teorik başlıklar olmaktan çıkarılıp çalışan bir sistem bütünlüğü içinde incelenebilmesini sağlamaktadır.
+      Önyükleyici, çekirdek, bellek yönetimi, süreç zamanlaması, sanal dosya sistemi, kullanıcı alanı uygulamaları ve grafik masaüstü deneyimi aynı sistem içinde gözlemlenebilmiştir.
+    </p>
+    <p>
+      Proje kapsamında gerçekleştirilen MuinOS özelleştirmeleri, sistemin teknik çekirdeğini korurken kullanıcıya görünen deneyimi sadeleştirmiş ve proje sunumuna uygun hale getirmiştir.
+      Yeni ISO çıktısının üretilmesi, görünür metinlerin güncellenmesi, açılış/masaüstü düzenlemeleri ve raporlaştırma aşaması birlikte değerlendirildiğinde,
+      sistem eğitim amaçlı bir işletim sistemi demonstrasyonu olarak yeterli bir bütünlük sunmaktadır.
+    </p>
+    <h3>Gelecekte Geliştirilebilecek Alanlar</h3>
+    <ul class="clean">
+      <li>Türkçe odaklı ilk kurulum sihirbazı veya kurulum ekranı eklenmesi</li>
+      <li>Paket yönetimi ve uygulama menüsü tarafında daha güçlü MuinOS markalama yapılması</li>
+      <li>Sistem izleme ve hata günlükleme araçlarının geliştirilmesi</li>
+      <li>Sanal makine uyumluluğunu artırmak için otomatik VirtualBox/QEMU profil ayarları eklenmesi</li>
+    </ul>
+  </section>
+</body>
+</html>
